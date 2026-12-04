@@ -25,9 +25,15 @@ class Alphacxchp < Oxidized::Model
   end
 
   cmd :significant_changes do |cfg|
+    next cfg if cfg.to_s.empty?
+
     doc = Alphacxchp.parse_config(cfg)
     doc.root.remove_attribute('DateTime')
     doc.to_xml
+  rescue Oxidized::OxidizedError
+    # Output backends can return non-XML placeholders for missing old backups.
+    # Newly downloaded data is validated by Client#fetch before comparison.
+    cfg
   end
 
   cfg :http do

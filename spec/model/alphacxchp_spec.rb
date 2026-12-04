@@ -118,6 +118,15 @@ describe Alphacxchp do
     _(doc.at_xpath('//Field[@ID="ACInputVoltageHighAlarmThreshold"]').text).must_equal '253'
   end
 
+  it 'accepts an absent previous backup during the first significant-change comparison' do
+    model = Alphacxchp.new
+    filter = Alphacxchp.cmds[:significant_changes].first
+    _(model.instance_exec('', &filter)).must_equal ''
+    _(model.instance_exec(nil, &filter)).must_be_nil
+    _(model.instance_exec('node not found', &filter)).must_equal 'node not found'
+    _(model.instance_exec('<Config>', &filter)).must_equal '<Config>'
+  end
+
   it 'ignores only export timestamps for significant-change comparison' do
     model = Alphacxchp.new
     filter = Alphacxchp.cmds[:significant_changes].first
