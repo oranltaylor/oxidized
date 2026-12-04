@@ -39,7 +39,10 @@ followed, and sessions are logged out on success and failure where possible.
 
 ## Backup scope and changes
 
-The unredacted output preserves the downloaded XML. The clone omits the
+By default the output formats XML with indentation and one element per line for
+readable comparisons, preserving element order, field IDs and values. Set
+`alpha_pretty_xml: false` to retain the original downloaded bytes. Switching
+formatting creates one formatting-only revision. The clone omits the
 controller's name, description and location, as described by the export action.
 Keep that identity inventory separately. This is not the larger controller
 application/firmware backup, and an import/restore was not tested on live plants.

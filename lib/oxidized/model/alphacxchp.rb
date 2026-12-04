@@ -12,7 +12,9 @@ class Alphacxchp < Oxidized::Model
       @node.auth[:username], @node.auth[:password],
       port: vars(:http_port) || 443, timeout: vars(:alpha_timeout) || 60
     ).fetch
-  }
+  } do |cfg|
+    vars(:alpha_pretty_xml) == false ? cfg : Alphacxchp.parse_config(cfg).to_xml(indent: 2)
+  end
 
   cmd :secret do |cfg|
     doc = Alphacxchp.parse_config(cfg)
@@ -29,7 +31,7 @@ class Alphacxchp < Oxidized::Model
 
     doc = Alphacxchp.parse_config(cfg)
     doc.root.remove_attribute('DateTime')
-    doc.to_xml
+    doc.to_xml(save_with: Nokogiri::XML::Node::SaveOptions::AS_XML)
   rescue Oxidized::OxidizedError
     # Output backends can return non-XML placeholders for missing old backups.
     # Newly downloaded data is validated by Client#fetch before comparison.

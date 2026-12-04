@@ -118,6 +118,23 @@ describe Alphacxchp do
     _(doc.at_xpath('//Field[@ID="ACInputVoltageHighAlarmThreshold"]').text).must_equal '253'
   end
 
+  it 'formats settings on separate lines while preserving their IDs, values and order' do
+    model = Alphacxchp.new
+    model.stubs(:vars).with(:alpha_pretty_xml).returns(nil)
+    block = Alphacxchp.cmds[:cmd].first[:block]
+    result = model.instance_exec(ALPHA_TEST_XML, &block)
+    _(result.lines.grep(/<Field /).size).must_equal 2
+    original = Alphacxchp.parse_config(ALPHA_TEST_XML)
+    formatted = Alphacxchp.parse_config(result)
+    _(formatted.xpath('//Field').map { |f| [f['ID'], f.text] }).must_equal(
+      original.xpath('//Field').map { |f| [f['ID'], f.text] }
+    )
+    filter = Alphacxchp.cmds[:significant_changes].first
+    _(model.instance_exec(result, &filter)).wont_equal model.instance_exec(ALPHA_TEST_XML, &filter)
+    model.stubs(:vars).with(:alpha_pretty_xml).returns(false)
+    _(model.instance_exec(ALPHA_TEST_XML, &block)).must_equal ALPHA_TEST_XML
+  end
+
   it 'accepts an absent previous backup during the first significant-change comparison' do
     model = Alphacxchp.new
     filter = Alphacxchp.cmds[:significant_changes].first
