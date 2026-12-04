@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Add Alpha Cordex CXC HP clone configuration backup over HTTPS (`alphacxchp`).
+
 ### Changed
 
 ### Deprecated

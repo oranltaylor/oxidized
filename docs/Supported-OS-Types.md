@@ -17,6 +17,7 @@
 |                    |Wireless                      |[aosw](/lib/oxidized/model/aosw.rb)              |                 |Same model as Aruba Wireless
 |Allied Telesis      |Alliedware Plus               |[awplus](/lib/oxidized/model/awplus.rb)
 |                    |AT-8000S, AT-8000GS series    |[powerconnect](/lib/oxidized/model/powerconnect.rb)
+|Alpha               |Cordex CXC HP                 |[alphacxchp](/lib/oxidized/model/alphacxchp.rb)       |                 |[Alpha](Model-Notes/Alpha.md)|
 |Alvarion            |BreezeACCESS                  |[alvarion](/lib/oxidized/model/alvarion.rb)
 |APC                 |AOS                           |[apcaos](/lib/oxidized/model/apcaos.rb)          |@robertcheramy   |[APC](Model-Notes/APC.md)
 |Arbor Networks      |ArbOS                         |[arbos](/lib/oxidized/model/arbos.rb)            |                 |[ArbOS](Model-Notes/ArbOS.md)
